@@ -1,6 +1,7 @@
 package apitests;
 
 import base.BaseTest;
+import com.assureapi.client.AuthClient;
 import com.assureapi.model.Booking;
 import com.assureapi.model.BookingDates;
 import io.restassured.RestAssured;
@@ -80,5 +81,25 @@ public class BookingApiTest extends BaseTest {
                 .extract().response();
         return response;
     }
+
+
+    @Test
+    public void testApiHealthCheck() {
+        Response response = RestAssured.given().get("/ping");
+        Assertions.assertEquals(201, response.getStatusCode());
+    }
+
+    @Test
+    public void testCreateToken(){
+
+        AuthClient authClient = new AuthClient("admin","password123");
+        Response response = RestAssured.given().contentType("application/json")
+                .body(authClient)
+                .post("/auth").then()
+                .extract().response();
+        Assertions.assertEquals(200, response.getStatusCode());
+
+    }
+
 
 }
